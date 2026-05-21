@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | IT Professional</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dim: #8C6F2E;
+      --black: #080808;
+      --black-soft: #111111;
+      --black-card: #161616;
+      --black-border: #222222;
+      --white: #F5F0E8;
+      --white-dim: #A89F8C;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+      transition: background 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.97);
+      border-bottom: 1px solid var(--black-border);
+      padding: 16px 60px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--white-dim);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 120px 60px 80px;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      color: var(--white-dim);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: var(--white-dim);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 14px 32px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-cta:hover { background: var(--gold); color: var(--black); }
+    .hero-stats {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+      display: flex;
+      gap: 48px;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: 4px;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 60px;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; }
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 56px;
+    }
+    .gold-line {
+      display: inline-block;
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 16px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--black-soft); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--white-dim);
+      line-height: 1.9;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .about-highlight {
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      margin: 32px 0;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--white);
+      line-height: 1.5;
+      font-style: italic;
+    }
+    .about-details { display: flex; flex-direction: column; gap: 24px; }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--black-border);
+    }
+    .detail-key {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+    .detail-val {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .detail-val.gold { color: var(--gold); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--black); }
+    .skills-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .skill-category {
+      border: 1px solid var(--black-border);
+      padding: 32px 28px;
+      background: var(--black-card);
+    }
+    .skill-category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--black-border);
+    }
+    .skill-category-icon {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .skill-category-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-pill {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      border: 1px solid var(--black-border);
+      padding: 6px 14px;
+      background: var(--black);
+      transition: border-color 0.2s, color 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .skill-pill:hover {
+      border-color: var(--gold-dim);
+      color: var(--gold-light);
+    }
+    @media (max-width: 900px) {
+      .skills-categories { grid-template-columns: 1fr; }
+    }
+    
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--black-soft); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 56px; }
+    .timeline-dot {
+      position: absolute;
+      left: -36px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--black-soft);
+    }
+    .timeline-period {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--white-dim);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline-company i { color: var(--gold); font-size: 0.75rem; }
+    .timeline-desc {
+      color: var(--white-dim);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+    .timeline-achievements { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .achievement {
+      font-size: 0.88rem;
+      color: var(--white-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .achievement::before {
+      content: '▸';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--black);
+      text-align: center;
+      padding: 120px 60px;
+    }
+    .contact-inner { max-width: 560px; margin: 0 auto; }
+    .contact-sub {
+      color: var(--white-dim);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 60px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white-dim);
+      transition: color 0.25s, transform 0.25s;
+    }
+    .social-link:hover { color: var(--gold); transform: translateY(-4px); }
+    .social-icon-wrap {
+      width: 60px; height: 60px;
+      border: 1px solid var(--black-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .social-link:hover .social-icon-wrap {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.07);
+    }
+    .social-name {
+      font-size: 0.62rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+    .social-divider {
+      width: 1px; height: 48px;
+      background: var(--black-border);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black-soft);
+      border-top: 1px solid var(--black-border);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--white-dim);
+      letter-spacing: 1px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 28px; }
+      nav.scrolled { padding: 14px 28px; }
+      .nav-links { gap: 24px; }
+      section { padding: 70px 28px; }
+      #hero { padding: 110px 28px 120px; }
+      .hero-stats { right: 28px; bottom: 60px; gap: 28px; }
+      .hero-scroll-hint { left: 28px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 22px 28px; flex-direction: column; gap: 10px; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { position: flex; margin-top: 63px;  transform: translateY(30px); justify-content: flex-start; }
+      .hero-scroll-hint { display: none; }
+      .nav-links { display: none; }
+      .social-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">VS.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">IT Professional · 3+ Years of Excellence</div>
+    <h1 class="hero-name">Vignesh <span>S</span></h1>
+    <p class="hero-title">Programmer Analyst &amp; Support Engineer</p>
+    <p class="hero-tagline">
+      Building and maintaining reliable systems, automating repetitive processes, and identifying code-level issues to improve performance and stability
+    </p>
+    <a href="#contact" class="hero-cta">
+      <i class="fas fa-paper-plane fa-sm"></i> Get in Touch
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Years Exp.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">9.1</div>
+      <div class="stat-label">CGPA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">9+</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+  </div>
+  <!-- <div class="hero-scroll-hint">Scroll</div> -->
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title"><span class="gold-line"></span>The Story So Far</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        A Programmer Analyst with 3+ years of experience at Cognizant, working across both application development and production support in high-availability environments.
+        My work revolves around building and maintaining reliable systems, automating repetitive processes, and identifying code-level issues to improve performance and stability. I’ve handled high-priority incidents, ensured SLA compliance, and collaborated closely with users to deliver quick and effective solutions.
+      </p>
+      <div class="about-highlight">
+        "Passion, Code and Coffee!!"
+      </div>
+      <p>
+       I'm Currently seeking opportunities to grow in a development-focused role and contribute to building scalable and efficient applications.
+      </p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row">
+        <span class="detail-key">Location</span>
+        <span class="detail-val">Tamil Nadu, India</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Experience</span>
+        <span class="detail-val gold">3 Years 9 Months </span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Domain</span>
+        <span class="detail-val">Java Development &amp; Support</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Availability</span>
+        <span class="detail-val gold">Open to Opportunities</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Education</span>
+        <span class="detail-val">B.E. Computer Science</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Languages</span>
+        <span class="detail-val">Tamil, English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title"><span class="gold-line"></span>Skills &amp; Technologies</h2>
+  <div class="skills-categories">
+
+    <div class="skill-category">
+      <div class="skill-category-header">
+        <i class="fas fa-laptop-code skill-category-icon"></i>
+        <span class="skill-category-title">Frontend</span>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Bootstrap</span>
+        <span class="skill-pill">JavaScript</span>
+        <!-- <span class="skill-pill">Bootstrap</span>
+        <span class="skill-pill">Tailwind CSS</span>
+        <span class="skill-pill">TypeScript</span> -->
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-header">
+        <i class="fas fa-server skill-category-icon"></i>
+        <span class="skill-category-title">Backend</span>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">Spring Boot</span>
+        <span class="skill-pill">Spring MVC</span>
+        <span class="skill-pill">Spring JPA</span>
+        <span class="skill-pill">Microservices</span>
+        <span class="skill-pill">Oracle SQL</span>
+        <span class="skill-pill">MySQL</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-header">
+        <i class="fas fa-tools skill-category-icon"></i>
+        <span class="skill-category-title">Tools &amp; Technologies</span>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill">Remedy</span>
+        <span class="skill-pill">ServiceNow</span>
+        <span class="skill-pill">SoapUI</span>
+        <span class="skill-pill">Eclipse</span>
+        <span class="skill-pill">SQL Developer</span>
+        <span class="skill-pill">MySQL Workbench</span>
+        <span class="skill-pill">Postman</span>
+        <span class="skill-pill">VSCode</span>
+        <span class="skill-pill">XMatters</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title"><span class="gold-line"></span>Work Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Aug 2025 — Present</div>
+      <div class="timeline-role">Software Engineer / Associate</div>
+      <div class="timeline-company">
+        <i class="fas fa-building"></i> Cognizant Technology Solutions, Chennai
+      </div>
+      <p class="timeline-desc">
+        Collaborated with multiple teams to troubleshoot production issues, coordinate resolutions, and ensure smooth application operations.Maintained application alerting tools like XMatters and implemented application changes as per the business requirements.
+        
+      </p>
+      <!-- <div class="timeline-achievements">
+        <div class="achievement">Reduced cloud costs by 28% through resource optimisation and right-sizing.</div>
+        <div class="achievement">Automated deployment pipelines, cutting release cycles from 3 days to 4 hours.</div>
+        <div class="achievement">Maintained 99.9% uptime for 15+ production services.</div>
+      </div> -->
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Aug 2023 — Jul 2025</div>
+      <div class="timeline-role">Programmer Analyst</div>
+      <div class="timeline-company">
+        <i class="fas fa-building"></i> Cognizant Technology Solutions, Chennai
+      </div>
+      <p class="timeline-desc">
+        Managed real-time critical issues including code analysis, bug identification, and application maintenance.
+      </p>
+      <!-- <div class="timeline-achievements">
+        <div class="achievement">Reduced cloud costs by 28% through resource optimisation and right-sizing.</div>
+        <div class="achievement">Automated deployment pipelines, cutting release cycles from 3 days to 4 hours.</div>
+        <div class="achievement">Maintained 99.9% uptime for 15+ production services.</div>
+      </div> -->
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jul 2022 — Jul 2023</div>
+      <div class="timeline-role">Programmer Analyst Trainee</div>
+      <div class="timeline-company">
+        <i class="fas fa-building"></i> Cognizant Technology Solutions, Chennai
+      </div>
+      <p class="timeline-desc">
+        Managed real-time user issues and support tickets while identifying and troubleshooting application-related problems.
+      </p>
+      <!-- <div class="timeline-achievements">
+        <div class="achievement">Deployed and configured 3 new branch office networks end-to-end.</div>
+        <div class="achievement">Resolved average 40+ support tickets per week with 95% satisfaction rate.</div>
+      </div> -->
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Feb 2022 — Jul 2022</div>
+      <div class="timeline-role">Intern</div>
+      <div class="timeline-company">
+        <i class="fas fa-building"></i> Cognizant Technology Solutions, Chennai.
+      </div>
+      <p class="timeline-desc">
+        Gained hands-on experience with various technologies including Java, Spring Boot, Spring JPA, and database technologies in real-world applications, while also coordinating and managing team activities collaboratively.
+      </p>
+      <!-- <div class="timeline-achievements">
+        <div class="achievement">Built an internal asset-tracking dashboard using Python and Flask.</div>
+      </div> -->
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Say Hello</div>
+    <h2 class="section-title" style="margin-bottom:16px"><span class="gold-line"></span>Let's Connect</h2>
+    <p class="contact-sub">
+      Whether it's a collaboration, an opportunity, or just a conversation —
+      I'm always reachable across these platforms.
+    </p>
+    <div class="social-links">
+
+      <a href="https://www.linkedin.com/in/vigneshs3051" target="_blank" class="social-link">
+        <div class="social-icon-wrap"><i class="fab fa-linkedin-in"></i></div>
+        <span class="social-name">LinkedIn</span>
+      </a>
+
+      <div class="social-divider"></div>
+
+      <a href="https://github.com/vigneshs-dev3051" target="_blank" class="social-link">
+        <div class="social-icon-wrap"><i class="fab fa-github"></i></div>
+        <span class="social-name">GitHub</span>
+      </a>
+
+      <div class="social-divider"></div>
+
+      <a href="https://www.instagram.com/___vignesh___03/" target="_blank" class="social-link">
+        <div class="social-icon-wrap"><i class="fab fa-instagram"></i></div>
+        <span class="social-name">Instagram</span>
+      </a>
+
+      <div class="social-divider"></div>
+
+      <a href="mailto:vigneshsundar2001@gmail.com" class="social-link">
+        <div class="social-icon-wrap"><i class="fas fa-envelope"></i></div>
+        <span class="social-name">Email</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VS.</div>
+  <div class="footer-copy">© 2025 Vignesh S · Crafted With Code &amp; Passion</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(' .skill-category, .skill-card, .timeline-item, .about-grid, .detail-row').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
